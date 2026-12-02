@@ -12,11 +12,10 @@
 #include "../hash-map.h"
 #include "../binary-search-tree.h"
 
-static int visited_sum;
-
-static void add_to_sum(void* value)
+static void add_to_sum(void* value, void* context)
 {
-    visited_sum += *(int*)value;
+    int* sum = context;
+    *sum += *(int*)value;
 }
 
 static int compare_ints(const void* left, const void* right)
@@ -71,8 +70,8 @@ static void test_single_linked_list(void)
     assert(list->tail == third);
     assert(SingleLinkedList_Count(list) == 4);
 
-    visited_sum = 0;
-    SingleLinkedList_Foreach(list, add_to_sum);
+    int visited_sum = 0;
+    SingleLinkedList_Foreach(list, add_to_sum, &visited_sum);
     assert(visited_sum == 10);
 
     assert(*(int*)SingleLinkedList_Remove(list) == 3);
@@ -125,12 +124,12 @@ static void test_double_linked_list(void)
     assert(list->tail == third);
     assert(DoubleLinkedList_Count(list) == 5);
 
-    visited_sum = 0;
-    DoubleLinkedList_Foreach(list, add_to_sum);
+    int visited_sum = 0;
+    DoubleLinkedList_Foreach(list, add_to_sum, &visited_sum);
     assert(visited_sum == 15);
 
     visited_sum = 0;
-    DoubleLinkedList_ForeachReverse(list, add_to_sum);
+    DoubleLinkedList_ForeachReverse(list, add_to_sum, &visited_sum);
     assert(visited_sum == 15);
 
     assert(*(int*)DoubleLinkedList_RemoveFirst(list) == 5);
@@ -356,8 +355,8 @@ static void test_binary_search_tree(void)
     assert(BinarySearchTree_Insert(tree, &duplicate));
     assert(BinarySearchTree_Count(tree) == 7);
 
-    visited_sum = 0;
-    BinarySearchTree_ForeachInOrder(tree, add_to_sum);
+    int visited_sum = 0;
+    BinarySearchTree_ForeachInOrder(tree, add_to_sum, &visited_sum);
     assert(visited_sum == 35);
 
     assert(*(int*)BinarySearchTree_Remove(tree, &remove_leaf) == 2);

@@ -15,9 +15,11 @@ SOURCES = \
     hash-map.c \
     binary-search-tree.c
 
+TEST_BIN = tests/test-containers$(if $(filter Windows_NT,$(OS)),.exe)
+
 OBJECTS = $(SOURCES:.c=.o)
 
-.PHONY: all clean
+.PHONY: all test clean
 
 all: $(LIB)
 
@@ -27,5 +29,11 @@ $(LIB): $(OBJECTS)
 %.o: %.c $(wildcard *.h)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+test: $(TEST_BIN)
+	./$(TEST_BIN)
+
+$(TEST_BIN): tests/test.c $(LIB)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LIB) $(LDLIBS)
+
 clean:
-	rm -f $(OBJECTS) $(LIB)
+	rm -f $(OBJECTS) $(LIB) $(TEST_BIN)

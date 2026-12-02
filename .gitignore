@@ -1,2 +1,4 @@
 *.o
 *.a
+/tests/test-containers
+/tests/test-containers.exe

@@ -26,6 +26,7 @@ Requires a C23 compiler: GCC 14+ or Clang 18+ (`-std=c23`; GCC 13 accepts the sa
 
 ```sh
 make            # builds libplaincds.a
+make test       # runs the container tests
 make clean
 ```
 
